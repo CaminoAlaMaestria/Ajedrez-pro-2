@@ -1907,6 +1907,27 @@ function init(){
   $("playBotBtn").addEventListener("click",function(){startBotGame(BOTS[S.selBot])});
 }
 init();
+
+/* Mantener pulsado + o - repite solo, cada vez más rápido. */
+(function(){
+  document.addEventListener("pointerdown",function(e){
+    var b=e.target.closest?e.target.closest("button"):null;
+    if(!b)return;
+    var t=(b.textContent||"").trim();
+    if(t!=="+"&&t!=="-"&&t!=="−")return;
+    var delay=450,timer=null,stopped=false;
+    function stop(){stopped=true;if(timer)clearTimeout(timer);document.removeEventListener("pointerup",stop);document.removeEventListener("pointercancel",stop);document.removeEventListener("pointerleave",stop,true)}
+    document.addEventListener("pointerup",stop);
+    document.addEventListener("pointercancel",stop);
+    function tick(){
+      if(stopped)return;
+      b.click();
+      delay=Math.max(60,delay*0.75);
+      timer=setTimeout(tick,delay);
+    }
+    timer=setTimeout(tick,delay);
+  });
+})();
 </script>
 </body>
 </html>
